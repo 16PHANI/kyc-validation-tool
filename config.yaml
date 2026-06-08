@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────
+# KYC Validation Tool — Configuration
+# Author: Boyinapalli Phani Shankar
+# GitHub: https://github.com/16PHANI/kyc-validation-tool
+#
+# Edit this file to customise the tool for your compliance
+# environment without touching any source code.
+# ─────────────────────────────────────────────────────────
+
+validation:
+
+  # Fields every client record must have (non-empty).
+  required_fields:
+    - client_id
+    - full_name
+    - date_of_birth
+    - nationality
+    - id_type
+    - id_number
+    - address
+    - email
+    - phone
+
+  # Regex patterns per document type.
+  # Override here if your jurisdiction uses different ID formats.
+  id_patterns:
+    PASSPORT:    "^[A-Z]{1,2}[0-9]{6,9}$"
+    NATIONAL_ID: "^[A-Z0-9]{8,12}$"
+    AADHAAR:     "^[0-9]{12}$"
+    PAN:         "^[A-Z]{5}[0-9]{4}[A-Z]$"
+
+  # External watchlist files (CSV with a single column, no header).
+  # Set to null to use the built-in mock watchlist (for demo/testing).
+  watchlist_names_csv: null    # e.g. "data/watchlist_names.csv"
+  watchlist_ids_csv:   null    # e.g. "data/watchlist_ids.csv"
+
+
+# Severity classification per exception type.
+# Allowed values: HIGH | MEDIUM | LOW
+severity:
+  MISSING_REQUIRED_FIELD: HIGH
+  INVALID_ID_FORMAT:      HIGH
+  WATCHLIST_NAME_MATCH:   HIGH
+  WATCHLIST_ID_MATCH:     HIGH
+  DUPLICATE_ID:           HIGH
+  DUPLICATE_CLIENT:       MEDIUM
+  INVALID_DOB:            MEDIUM
+  INVALID_EMAIL:          LOW
+  INVALID_PHONE:          LOW
+
+
+reporting:
+  output_dir:       outputs
+  default_filename: kyc_exception_report.xlsx
